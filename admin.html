@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="DeltaConnect Admin Dashboard - Manage users, reports, analytics, and platform settings.">
+    <link rel="manifest" href="manifest.json">
+    <title>Admin Dashboard - DeltaConnect</title>
+    <!-- 👇 Node.js API server (Socket.IO real-time) — Render/Railway/Koyeb par deploy karein -->
+    <script>window.DELTA_API_URL = 'https://YOUR-RENDER-APP.onrender.com';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="admin-logo">
+            <i class="fas fa-shield-halved"></i>
+            <span>Admin Panel</span>
+        </div>
+        <div class="admin-menu">
+            <a href="#" class="admin-menu-item active" data-section="overview">
+                <i class="fas fa-chart-line"></i> <span>Overview</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="users">
+                <i class="fas fa-users"></i> <span>All Users</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="search">
+                <i class="fas fa-search"></i> <span>Search Users</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="reports">
+                <i class="fas fa-flag"></i> <span>Reports</span>
+                <span class="menu-badge">12</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="analytics">
+                <i class="fas fa-chart-pie"></i> <span>Analytics</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="devices">
+                <i class="fas fa-mobile-screen"></i> <span>Device Info</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="activity">
+                <i class="fas fa-clock-rotate-left"></i> <span>Activity Log</span>
+            </a>
+            <a href="#" class="admin-menu-item" data-section="settings">
+                <i class="fas fa-cog"></i> <span>Settings</span>
+            </a>
+        </div>
+        <div class="admin-sidebar-footer">
+            <a href="dashboard.html"><i class="fas fa-arrow-left"></i> Back to Site</a>
+            <a href="login.html" id="adminLogout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </aside>
+
+    <!-- Admin Main Content -->
+    <div class="admin-main">
+        <!-- Admin Top Bar -->
+        <div class="admin-topbar">
+            <div class="admin-topbar-left">
+                <button class="admin-sidebar-toggle" id="adminSidebarToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h2 id="adminPageTitle">Dashboard Overview</h2>
+            </div>
+            <div class="admin-topbar-right">
+                <div class="admin-search-mini">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="adminQuickSearch" placeholder="Quick search...">
+                </div>
+                <div class="admin-notif">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge">8</span>
+                </div>
+                <div class="admin-user">
+                    <div class="admin-avatar">A</div>
+                    <span>Admin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Content Sections -->
+        <div class="admin-content">
+            <!-- Overview Section -->
+            <div class="admin-section active" id="section-overview">
+                <div class="stats-grid">
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="activeUsers">0</h3>
+                            <p>Active Today</p>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 8.3%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalMatches">0</h3>
+                            <p>Total Matches</p>
+                            <span class="stat-trend up"><i class="fas fa-arrow-up"></i> 23.1%</span>
+                        </div>
+                    </div>
+                    <div class="stat-card animate-on-scroll">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>12</h3>
+                            <p>Reports</p>
+                            <span class="stat-trend down"><i class="fas fa-arrow-down"></i> 5.2%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Area -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>User Growth</h3>
+                            <select class="chart-period">
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 90 Days</option>
+                            </select>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="userGrowthChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Device Distribution</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="deviceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Users -->
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>Recent Signups</h3>
+                        <a href="#" class="view-all" data-section="users">View All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Location</th>
+                                    <th>Device</th>
+                                    <th>Status</th>
+                                    <th>Joined</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentUsersTable">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div class="admin-section" id="section-users">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>All Registered Users</h3>
+                        <div class="card-actions">
+                            <select id="userFilterStatus">
+                                <option value="">All Status</option>
+                                <option value="active">Active</option>
+                                <option value="blocked">Blocked</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                            <select id="userFilterDevice">
+                                <option value="">All Devices</option>
+                                <option value="mobile">Mobile</option>
+                                <option value="tablet">Tablet</option>
+                                <option value="desktop">Desktop</option>
+                            </select>
+                            <input type="text" id="userSearchInput" placeholder="Search users..." class="admin-input">
+                            <button class="btn-primary btn-sm" id="exportUsersBtn"><i class="fas fa-download"></i> Export</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAllUsers"></th>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Gender</th>
+                                    <th>Location</th>
+                                    <th>Device</th>
+                                    <th>Browser</th>
+                                    <th>Status</th>
+                                    <th>Last Active</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allUsersTable">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="table-pagination" id="usersPagination">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <div class="admin-section" id="section-search">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>Advanced User Search</h3>
+                    </div>
+                    <div class="admin-search-grid">
+                        <div class="search-field">
+                            <label>Full Name</label>
+                            <input type="text" id="adminSearchName" placeholder="Search by name...">
+                        </div>
+                        <div class="search-field">
+                            <label>Email</label>
+                            <input type="email" id="adminSearchEmail" placeholder="Search by email...">
+                        </div>
+                        <div class="search-field">
+                            <label>Location</label>
+                            <input type="text" id="adminSearchLocation" placeholder="City or Country...">
+                        </div>
+                        <div class="search-field">
+                            <label>Gender</label>
+                            <select id="adminSearchGender">
+                                <option value="">All</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-Binary</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Age Range</label>
+                            <div class="range-inputs">
+                                <input type="number" id="adminSearchAgeMin" placeholder="Min">
+                                <span>-</span>
+                                <input type="number" id="adminSearchAgeMax" placeholder="Max">
+                            </div>
+                        </div>
+                        <div class="search-field">
+                            <label>Looking For</label>
+                            <select id="adminSearchLookingFor">
+                                <option value="">All</option>
+                                <option value="friends">Friends</option>
+                                <option value="dating">Dating</option>
+                                <option value="networking">Networking</option>
+                                <option value="relationships">Long-term</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Interests</label>
+                            <input type="text" id="adminSearchInterests" placeholder="Comma separated...">
+                        </div>
+                        <div class="search-field">
+                            <label>Device Type</label>
+                            <select id="adminSearchDevice">
+                                <option value="">All Devices</option>
+                                <option value="mobile">Mobile</option>
+                                <option value="tablet">Tablet</option>
+                                <option value="desktop">Desktop</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Status</label>
+                            <select id="adminSearchStatus">
+                                <option value="">All</option>
+                                <option value="active">Active</option>
+                                <option value="blocked">Blocked</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>Registration Date</label>
+                            <input type="date" id="adminSearchDate">
+                        </div>
+                    </div>
+                    <div class="search-actions">
+                        <button class="btn-secondary" id="adminResetSearch">Reset All</button>
+                        <button class="btn-primary" id="adminSearchBtn"><i class="fas fa-search"></i> Search Users</button>
+                    </div>
+                    <div class="search-results-info" id="adminSearchInfo"></div>
+                </div>
+
+                <div class="admin-card" id="adminSearchResults" style="display:none;">
+                    <div class="card-header">
+                        <h3>Search Results</h3>
+                        <span class="result-count" id="adminResultCount"></span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Gender</th>
+                                    <th>Location</th>
+                                    <th>Device</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminSearchTable">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div class="admin-section" id="section-reports">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>User Reports</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Reported User</th>
+                                    <th>Reported By</th>
+                                    <th>Reason</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reportsTable">
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">J</div>
+                                            <div><strong>John D.</strong><span>john@email.com</span></div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">S</div>
+                                            <div><strong>Sarah M.</strong></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="report-reason">Harassment</span></td>
+                                    <td>May 19, 2026</td>
+                                    <td><span class="status-badge pending">Pending</span></td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <button class="action-btn view" title="View"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn warn" title="Warn"><i class="fas fa-exclamation-triangle"></i></button>
+                                            <button class="action-btn block" title="Block"><i class="fas fa-ban"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">M</div>
+                                            <div><strong>Mike T.</strong><span>mike@email.com</span></div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="user-cell">
+                                            <div class="table-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">L</div>
+                                            <div><strong>Lisa K.</strong></div>
+                                        </div>
+                                    </td>
+                                    <td><span class="report-reason">Spam</span></td>
+                                    <td>May 18, 2026</td>
+                                    <td><span class="status-badge resolved">Resolved</span></td>
+                                    <td>
+                                        <div class="action-btns">
+                                            <button class="action-btn view" title="View"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn warn" title="Warn"><i class="fas fa-exclamation-triangle"></i></button>
+                                            <button class="action-btn block" title="Block"><i class="fas fa-ban"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div class="admin-section" id="section-analytics">
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>User Registrations</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="registrationsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Match Statistics</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="matchStatsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Browser Usage</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="browserChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3>Age Distribution</h3>
+                        </div>
+                        <div class="chart-body">
+                            <canvas id="ageChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Device Info Section -->
+            <div class="admin-section" id="section-devices">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>User Device Information</h3>
+                        <p class="card-subtitle">Track devices, browsers, and cookies data from all registered users</p>
+                    </div>
+                    <div class="device-stats-grid">
+                        <div class="device-stat-card">
+                            <i class="fas fa-mobile-screen" style="font-size:2rem; color:#667eea;"></i>
+                            <h4 id="mobileCount">0</h4>
+                            <p>Mobile Users</p>
+                        </div>
+                        <div class="device-stat-card">
+                            <i class="fas fa-tablet-screen-button" style="font-size:2rem; color:#f093fb;"></i>
+                            <h4 id="tabletCount">0</h4>
+                            <p>Tablet Users</p>
+                        </div>
+                        <div class="device-stat-card">
+                            <i class="fas fa-desktop" style="font-size:2rem; color:#4facfe;"></i>
+                            <h4 id="desktopCount">0</h4>
+                            <p>Desktop Users</p>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Device</th>
+                                    <th>Browser</th>
+                                    <th>OS</th>
+                                    <th>Screen Size</th>
+                                    <th>Cookie ID</th>
+                                    <th>Last Active</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deviceTable">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Log Section -->
+            <div class="admin-section" id="section-activity">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>User Activity Log</h3>
+                    </div>
+                    <div class="activity-timeline" id="activityTimeline">
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background: #43e97b;"></div>
+                            <div class="activity-content">
+                                <p><strong>Sarah M.</strong> logged in from iPhone 15</p>
+                                <span class="activity-time">2 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background: #667eea;"></div>
+                            <div class="activity-content">
+                                <p><strong>James K.</strong> created a new post</p>
+                                <span class="activity-time">5 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background: #f5576c;"></div>
+                            <div class="activity-content">
+                                <p><strong>Alex R.</strong> updated profile photo</p>
+                                <span class="activity-time">12 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background: #ffd93d;"></div>
+                            <div class="activity-content">
+                                <p><strong>New User</strong> registered from Chrome/Windows</p>
+                                <span class="activity-time">30 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-dot" style="background: #4facfe;"></div>
+                            <div class="activity-content">
+                                <p><strong>Priya S.</strong> logged in from iPad</p>
+                                <span class="activity-time">1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="admin-section" id="section-settings">
+                <div class="admin-card">
+                    <div class="card-header">
+                        <h3>Admin Settings</h3>
+                    </div>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Maintenance Mode</h4>
+                                <p>Temporarily disable the site for maintenance</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Auto-Block Spam</h4>
+                                <p>Automatically block accounts flagged as spam</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Email Verification</h4>
+                                <p>Require email verification for new accounts</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Cross-Device Tracking</h4>
+                                <p>Track user sessions across devices using cookies</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <h4>Real-time Notifications</h4>
+                                <p>Send real-time push notifications to users</p>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Detail Modal -->
+    <div class="modal-overlay" id="userDetailModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3>User Details</h3>
+                <button class="modal-close" onclick="closeUserDetail()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="userDetailContent">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeUserDetail()">Close</button>
+                <button class="btn-primary" id="modalActionBtn">Action</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/cookies.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/admin.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

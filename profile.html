@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="Your DeltaConnect profile - Manage your personal information, photos, and dating preferences.">
+    <link rel="manifest" href="manifest.json">
+    <title>Profile - DeltaConnect</title>
+    <!-- 👇 Node.js API server (Socket.IO real-time) — Render/Railway/Koyeb par deploy karein -->
+    <script>window.DELTA_API_URL = 'https://YOUR-RENDER-APP.onrender.com';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="profile-page">
+    <!-- Top Navigation (same as dashboard) -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heart-circle-check"></i>
+                <span>DeltaConnect</span>
+            </a>
+        </div>
+        <div class="nav-center">
+            <div class="search-bar" id="searchBar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search people, posts, interests...">
+                <div class="search-filters-toggle" id="searchFiltersToggle">
+                    <i class="fas fa-sliders"></i>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-icon-btn" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge">3</span>
+                <div class="dropdown notifications-dropdown" id="notifDropdown">
+                    <h3>Notifications</h3>
+                    <div class="notif-list">
+                        <div class="notif-item unread">
+                            <div class="notif-avatar" style="background:linear-gradient(135deg,#667eea,#764ba2);"></div>
+                            <div class="notif-content">
+                                <p><strong>Sarah</strong> liked your post</p>
+                                <span class="notif-time">2 min ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="notif-view-all">View All Notifications</a>
+                </div>
+            </div>
+            <div class="nav-icon-btn" id="msgBtn">
+                <i class="fas fa-comment-dots"></i>
+                <span class="badge">5</span>
+            </div>
+            <div class="nav-user" id="navUser">
+                <div class="nav-avatar" id="navAvatar">U</div>
+                <span id="navUserName">User</span>
+                <i class="fas fa-chevron-down"></i>
+                <div class="dropdown user-dropdown" id="userDropdown">
+                    <a href="profile.html" class="active"><i class="fas fa-user"></i> My Profile</a>
+                    <a href="#" id="editProfileLinkNav"><i class="fas fa-edit"></i> Edit Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#"><i class="fas fa-moon"></i> Dark Mode</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Content -->
+    <div class="profile-main">
+        <!-- Cover & Avatar Section -->
+        <div class="profile-cover-section">
+            <div class="profile-cover-wrapper">
+                <div class="profile-cover-photo" id="profileCoverPhoto">
+                    <div class="cover-gradient-overlay"></div>
+                    <button class="cover-edit-btn" id="editCoverBtn" title="Change cover photo">
+                        <i class="fas fa-camera"></i> Edit Cover
+                    </button>
+                    <input type="file" id="coverPhotoInput" accept="image/*" hidden>
+                </div>
+                <div class="profile-avatar-wrapper">
+                    <div class="profile-avatar-large" id="profileAvatarLarge">
+                        <span id="avatarInitials">U</span>
+                        <div class="avatar-online-badge" id="avatarOnlineBadge"></div>
+                        <button class="avatar-edit-btn" id="editAvatarBtn" title="Change profile photo">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatarPhotoInput" accept="image/*" hidden>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Name & Actions -->
+            <div class="profile-header-info">
+                <div class="profile-name-section">
+                    <h1 id="profileDisplayName">User Name</h1>
+                    <div class="profile-tagline" id="profileTagline">
+                        <span id="profileFriendsCount">0</span> friends · <span id="profileMatchCount">0</span> matches
+                    </div>
+                    <div class="profile-quick-info">
+                        <span id="profileQuickLocation"><i class="fas fa-map-marker-alt"></i> Location</span>
+                        <span id="profileQuickWork"><i class="fas fa-briefcase"></i> Add workplace</span>
+                        <span id="profileQuickEducation"><i class="fas fa-graduation-cap"></i> Add education</span>
+                    </div>
+                </div>
+                <div class="profile-header-actions">
+                    <button class="btn-primary" id="editProfileBtn">
+                        <i class="fas fa-pen"></i> Edit Profile
+                    </button>
+                    <button class="btn-secondary" id="viewAsBtn">
+                        <i class="fas fa-eye"></i> View As
+                    </button>
+                    <button class="btn-icon-only" id="profileMoreBtn">
+                        <i class="fas fa-ellipsis-h"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Profile Navigation Tabs -->
+            <div class="profile-tabs">
+                <button class="profile-tab active" data-tab="posts">Posts</button>
+                <button class="profile-tab" data-tab="about">About</button>
+                <button class="profile-tab" data-tab="photos">Photos</button>
+                <button class="profile-tab" data-tab="dating">Dating Profile</button>
+                <button class="profile-tab" data-tab="friends">Friends</button>
+                <button class="profile-tab" data-tab="activity">Activity</button>
+            </div>
+        </div>
+
+        <!-- Profile Body Content -->
+        <div class="profile-body">
+            <!-- Left Column -->
+            <div class="profile-left-col">
+                <!-- Intro Card -->
+                <div class="profile-card intro-card">
+                    <h3><i class="fas fa-user-circle"></i> Intro</h3>
+                    <p class="profile-bio" id="profileBio">Tell people about yourself...</p>
+                    <div class="intro-details" id="introDetails">
+                        <div class="intro-item" id="introLocation">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Lives in <strong id="introLocationText">Location</strong></span>
+                        </div>
+                        <div class="intro-item" id="introDOB">
+                            <i class="fas fa-birthday-cake"></i>
+                            <span>Born on <strong id="introDOBText">Date</strong></span>
+                        </div>
+                        <div class="intro-item" id="introGender">
+                            <i class="fas fa-venus-mars"></i>
+                            <span>Gender: <strong id="introGenderText">-</strong></span>
+                        </div>
+                        <div class="intro-item" id="introLookingFor">
+                            <i class="fas fa-heart"></i>
+                            <span>Looking for <strong id="introLookingForText">-</strong></span>
+                        </div>
+                        <div class="intro-item" id="introJoined">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Joined <strong id="introJoinedText">Date</strong></span>
+                        </div>
+                        <div class="intro-item" id="introDevice">
+                            <i class="fas fa-mobile-screen"></i>
+                            <span>Last active from <strong id="introDeviceText">Device</strong></span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary btn-full" id="editDetailsBtn" style="margin-top:12px;">
+                        <i class="fas fa-pen"></i> Edit Details
+                    </button>
+                </div>
+
+                <!-- Photos Card -->
+                <div class="profile-card">
+                    <div class="card-header-row">
+                        <h3><i class="fas fa-images"></i> Photos</h3>
+                        <a href="#" class="view-all-link" data-tab="photos">View All</a>
+                    </div>
+                    <div class="photo-grid" id="profilePhotoGrid">
+                        <div class="photo-thumb" style="background:linear-gradient(135deg,#667eea,#764ba2);"><i class="fas fa-mountain-sun"></i></div>
+                        <div class="photo-thumb" style="background:linear-gradient(135deg,#f093fb,#f5576c);"><i class="fas fa-utensils"></i></div>
+                        <div class="photo-thumb" style="background:linear-gradient(135deg,#4facfe,#00f2fe);"><i class="fas fa-plane"></i></div>
+                        <div class="photo-thumb" style="background:linear-gradient(135deg,#43e97b,#38f9d7);"><i class="fas fa-music"></i></div>
+                        <div class="photo-thumb" style="background:linear-gradient(135deg,#ffd93d,#ff6b6b);"><i class="fas fa-paw"></i></div>
+                        <div class="photo-thumb" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);"><i class="fas fa-camera"></i></div>
+                    </div>
+                </div>
+
+                <!-- Friends Card -->
+                <div class="profile-card">
+                    <div class="card-header-row">
+                        <h3><i class="fas fa-user-group"></i> Friends · <span id="friendsCountSidebar">0</span></h3>
+                        <a href="#" class="view-all-link" data-tab="friends">View All</a>
+                    </div>
+                    <div class="friends-grid" id="profileFriendsGrid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Interests Card -->
+                <div class="profile-card">
+                    <h3><i class="fas fa-star"></i> Interests</h3>
+                    <div class="interests-display" id="profileInterestsDisplay">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (Main Content) -->
+            <div class="profile-right-col">
+                <!-- Create Post on Profile -->
+                <div class="create-post-card">
+                    <div class="create-post-top">
+                        <div class="profile-avatar-sm" id="profilePostAvatar">U</div>
+                        <div class="create-post-input" id="profileCreatePostTrigger">
+                            Write something about yourself...
+                        </div>
+                    </div>
+                    <div class="create-post-actions">
+                        <button class="post-action-btn"><i class="fas fa-video" style="color:#f4215e;"></i> Live Video</button>
+                        <button class="post-action-btn"><i class="fas fa-image" style="color:#45bd62;"></i> Photo/Video</button>
+                        <button class="post-action-btn"><i class="fas fa-smile" style="color:#f7b928;"></i> Feeling</button>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Posts -->
+                <div class="profile-tab-content active" id="tab-posts">
+                    <div id="profileFeedPosts">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Tab Content: About -->
+                <div class="profile-tab-content" id="tab-about">
+                    <div class="profile-card">
+                        <div class="card-header-row">
+                            <h3>Overview</h3>
+                            <button class="btn-secondary btn-sm" id="editOverviewBtn"><i class="fas fa-pen"></i> Edit</button>
+                        </div>
+                        <div class="about-section" id="aboutOverview">
+                            <div class="about-row">
+                                <i class="fas fa-user"></i>
+                                <div>
+                                    <strong>Full Name</strong>
+                                    <p id="aboutFullName">-</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong>
+                                    <p id="aboutEmail">-</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-birthday-cake"></i>
+                                <div>
+                                    <strong>Date of Birth</strong>
+                                    <p id="aboutDOB">-</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-venus-mars"></i>
+                                <div>
+                                    <strong>Gender</strong>
+                                    <p id="aboutGender">-</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <div>
+                                    <strong>Location</strong>
+                                    <p id="aboutLocation">-</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-heart"></i>
+                                <div>
+                                    <strong>Looking For</strong>
+                                    <p id="aboutLookingFor">-</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-quote-left"></i>
+                                <div>
+                                    <strong>Bio</strong>
+                                    <p id="aboutBio">-</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Work & Education -->
+                    <div class="profile-card">
+                        <div class="card-header-row">
+                            <h3>Work & Education</h3>
+                            <button class="btn-secondary btn-sm edit-section-btn" data-section="work"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                        <div class="about-section" id="workSection">
+                            <div class="about-row" id="workplaceRow">
+                                <i class="fas fa-briefcase"></i>
+                                <div>
+                                    <strong>Workplace</strong>
+                                    <p id="aboutWorkplace" class="editable-field" data-field="workplace">Add your workplace</p>
+                                </div>
+                            </div>
+                            <div class="about-row" id="educationRow">
+                                <i class="fas fa-graduation-cap"></i>
+                                <div>
+                                    <strong>Education</strong>
+                                    <p id="aboutEducation" class="editable-field" data-field="education">Add your school/college</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact & Basic Info -->
+                    <div class="profile-card">
+                        <div class="card-header-row">
+                            <h3>Contact & Basic Info</h3>
+                            <button class="btn-secondary btn-sm edit-section-btn" data-section="contact"><i class="fas fa-pen"></i> Edit</button>
+                        </div>
+                        <div class="about-section" id="contactSection">
+                            <div class="about-row">
+                                <i class="fas fa-phone"></i>
+                                <div>
+                                    <strong>Phone</strong>
+                                    <p id="aboutPhone" class="editable-field" data-field="phone">Add phone number</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fas fa-globe"></i>
+                                <div>
+                                    <strong>Website</strong>
+                                    <p id="aboutWebsite" class="editable-field" data-field="website">Add website</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fab fa-instagram"></i>
+                                <div>
+                                    <strong>Instagram</strong>
+                                    <p id="aboutInstagram" class="editable-field" data-field="instagram">Add Instagram</p>
+                                </div>
+                            </div>
+                            <div class="about-row">
+                                <i class="fab fa-twitter"></i>
+                                <div>
+                                    <strong>Twitter</strong>
+                                    <p id="aboutTwitter" class="editable-field" data-field="twitter">Add Twitter</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Photos -->
+                <div class="profile-tab-content" id="tab-photos">
+                    <div class="profile-card">
+                        <div class="card-header-row">
+                            <h3>Your Photos</h3>
+                            <button class="btn-primary btn-sm" id="addPhotoBtn"><i class="fas fa-plus"></i> Add Photo</button>
+                        </div>
+                        <div class="photo-gallery" id="photoGallery">
+                            <div class="gallery-item" style="background:linear-gradient(135deg,#667eea,#764ba2);">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                                <i class="fas fa-mountain-sun gallery-icon"></i>
+                            </div>
+                            <div class="gallery-item" style="background:linear-gradient(135deg,#f093fb,#f5576c);">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                                <i class="fas fa-utensils gallery-icon"></i>
+                            </div>
+                            <div class="gallery-item" style="background:linear-gradient(135deg,#4facfe,#00f2fe);">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                                <i class="fas fa-plane gallery-icon"></i>
+                            </div>
+                            <div class="gallery-item" style="background:linear-gradient(135deg,#43e97b,#38f9d7);">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                                <i class="fas fa-music gallery-icon"></i>
+                            </div>
+                            <div class="gallery-item" style="background:linear-gradient(135deg,#ffd93d,#ff6b6b);">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                                <i class="fas fa-paw gallery-icon"></i>
+                            </div>
+                            <div class="gallery-item" style="background:linear-gradient(135deg,#a18cd1,#fbc2eb);">
+                                <div class="gallery-overlay"><i class="fas fa-expand"></i></div>
+                                <i class="fas fa-camera gallery-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Dating Profile -->
+                <div class="profile-tab-content" id="tab-dating">
+                    <div class="profile-card dating-profile-card">
+                        <div class="dating-header">
+                            <div class="dating-icon animate-heartbeat">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3>Dating Profile</h3>
+                            <p>Help people get to know you better</p>
+                        </div>
+
+                        <div class="dating-section">
+                            <h4><i class="fas fa-quote-left"></i> About Me</h4>
+                            <div class="dating-bio" id="datingBio">
+                                <p id="datingBioText">Write something about yourself that makes you stand out...</p>
+                                <button class="btn-secondary btn-sm" onclick="ProfileManager.editDatingField('datingBioText')"><i class="fas fa-pen"></i> Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="dating-section">
+                            <h4><i class="fas fa-heart"></i> Looking For</h4>
+                            <div class="dating-looking" id="datingLookingFor">
+                                <span class="dating-tag" id="datingLookingTag">Not specified</span>
+                                <button class="btn-secondary btn-sm" onclick="ProfileManager.editLookingFor()"><i class="fas fa-pen"></i> Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="dating-section">
+                            <h4><i class="fas fa-star"></i> My Interests</h4>
+                            <div class="dating-interests" id="datingInterests">
+                                <!-- Dynamically populated -->
+                            </div>
+                            <button class="btn-secondary btn-sm" onclick="ProfileManager.editInterests()" style="margin-top:8px;"><i class="fas fa-pen"></i> Edit Interests</button>
+                        </div>
+
+                        <div class="dating-section">
+                            <h4><i class="fas fa-ruler-vertical"></i> Basic Info</h4>
+                            <div class="dating-info-grid" id="datingInfoGrid">
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Height</span>
+                                    <span class="dating-info-value" id="datingHeight" data-field="height">Add height</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Job Title</span>
+                                    <span class="dating-info-value" id="datingJob" data-field="jobTitle">Add job</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Company</span>
+                                    <span class="dating-info-value" id="datingCompany" data-field="company">Add company</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Education</span>
+                                    <span class="dating-info-value" id="datingEducation" data-field="education">Add education</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Drinking</span>
+                                    <span class="dating-info-value" id="datingDrinking" data-field="drinking">Add</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Smoking</span>
+                                    <span class="dating-info-value" id="datingSmoking" data-field="smoking">Add</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Zodiac</span>
+                                    <span class="dating-info-value" id="datingZodiac" data-field="zodiac">Add</span>
+                                </div>
+                                <div class="dating-info-item">
+                                    <span class="dating-info-label">Kids</span>
+                                    <span class="dating-info-value" id="datingKids" data-field="kids">Add</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dating-section">
+                            <h4><i class="fas fa-music"></i> My Anthem</h4>
+                            <div class="dating-anthem">
+                                <div class="anthem-preview">
+                                    <div class="anthem-art"></div>
+                                    <div class="anthem-info">
+                                        <span class="anthem-title" id="datingAnthemTitle">Add your favorite song</span>
+                                        <span class="anthem-artist" id="datingAnthemArtist"></span>
+                                    </div>
+                                </div>
+                                <button class="btn-secondary btn-sm" onclick="ProfileManager.editAnthem()"><i class="fas fa-pen"></i> Edit</button>
+                            </div>
+                        </div>
+
+                        <div class="dating-section">
+                            <h4><i class="fas fa-images"></i> Profile Prompts</h4>
+                            <div class="dating-prompts" id="datingPrompts">
+                                <div class="prompt-card" id="prompt1">
+                                    <div class="prompt-question">A non-negotiable...</div>
+                                    <div class="prompt-answer" id="prompt1Answer" data-field="prompt1">Add your answer</div>
+                                    <button class="btn-text" onclick="ProfileManager.editPrompt('prompt1Answer')"><i class="fas fa-pen"></i> Edit</button>
+                                </div>
+                                <div class="prompt-card" id="prompt2">
+                                    <div class="prompt-question">I'm looking for...</div>
+                                    <div class="prompt-answer" id="prompt2Answer" data-field="prompt2">Add your answer</div>
+                                    <button class="btn-text" onclick="ProfileManager.editPrompt('prompt2Answer')"><i class="fas fa-pen"></i> Edit</button>
+                                </div>
+                                <div class="prompt-card" id="prompt3">
+                                    <div class="prompt-question">The way to my heart is...</div>
+                                    <div class="prompt-answer" id="prompt3Answer" data-field="prompt3">Add your answer</div>
+                                    <button class="btn-text" onclick="ProfileManager.editPrompt('prompt3Answer')"><i class="fas fa-pen"></i> Edit</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-primary btn-full" style="margin-top:16px;" onclick="ProfileManager.saveDatingProfile()">
+                            <i class="fas fa-check"></i> Save Dating Profile
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Friends -->
+                <div class="profile-tab-content" id="tab-friends">
+                    <div class="profile-card">
+                        <div class="card-header-row">
+                            <h3>Friends · <span id="friendsCountMain">0</span></h3>
+                            <div class="friend-search-mini">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search friends..." id="friendSearchInput">
+                            </div>
+                        </div>
+                        <div class="friends-grid-full" id="friendsFullGrid">
+                            <!-- Dynamically populated -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab Content: Activity -->
+                <div class="profile-tab-content" id="tab-activity">
+                    <div class="profile-card">
+                        <h3><i class="fas fa-clock-rotate-left"></i> Recent Activity</h3>
+                        <div class="activity-timeline" id="profileActivityTimeline">
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:#667eea;"></div>
+                                <div class="activity-content">
+                                    <p><strong>You</strong> updated profile photo</p>
+                                    <span class="activity-time">Today</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:#43e97b;"></div>
+                                <div class="activity-content">
+                                    <p><strong>You</strong> logged in from <span id="activityDevice">this device</span></p>
+                                    <span class="activity-time">Today</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-dot" style="background:#f093fb;"></div>
+                                <div class="activity-content">
+                                    <p><strong>You</strong> joined DeltaConnect</p>
+                                    <span class="activity-time" id="activityJoinDate">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h3><i class="fas fa-pen"></i> Edit Profile</h3>
+                <button class="modal-close" id="closeEditProfile"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-profile-section">
+                    <h4>Personal Information</h4>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>First Name</label>
+                            <input type="text" id="editFirstName" placeholder="First name">
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Last Name</label>
+                            <input type="text" id="editLastName" placeholder="Last name">
+                        </div>
+                    </div>
+                    <div class="edit-form-group full-width">
+                        <label>Bio</label>
+                        <textarea id="editBio" placeholder="Tell people about yourself..." rows="3" maxlength="300"></textarea>
+                        <div class="char-count"><span id="editBioCount">0</span>/300</div>
+                    </div>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="editDOB">
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Gender</label>
+                            <select id="editGender">
+                                <option value="">Select</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="non-binary">Non-Binary</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="edit-profile-section">
+                    <h4>Location & Work</h4>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Location</label>
+                            <input type="text" id="editLocation" placeholder="City, Country">
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Workplace</label>
+                            <input type="text" id="editWorkplace" placeholder="Where do you work?">
+                        </div>
+                    </div>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Education</label>
+                            <input type="text" id="editEducation" placeholder="School/College">
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Job Title</label>
+                            <input type="text" id="editJobTitle" placeholder="Your job title">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="edit-profile-section">
+                    <h4>Contact & Social</h4>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="editPhone" placeholder="Phone number">
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Website</label>
+                            <input type="url" id="editWebsite" placeholder="https://yoursite.com">
+                        </div>
+                    </div>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label><i class="fab fa-instagram"></i> Instagram</label>
+                            <input type="text" id="editInstagram" placeholder="@username">
+                        </div>
+                        <div class="edit-form-group">
+                            <label><i class="fab fa-twitter"></i> Twitter</label>
+                            <input type="text" id="editTwitter" placeholder="@username">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="edit-profile-section">
+                    <h4>Dating Preferences</h4>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Looking For</label>
+                            <select id="editLookingFor">
+                                <option value="">Select</option>
+                                <option value="friends">Friends</option>
+                                <option value="dating">Dating</option>
+                                <option value="networking">Networking</option>
+                                <option value="relationships">Long-term Relationships</option>
+                                <option value="casual">Casual</option>
+                            </select>
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Height</label>
+                            <input type="text" id="editHeight" placeholder="e.g., 5'10&quot;">
+                        </div>
+                    </div>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Drinking</label>
+                            <select id="editDrinking">
+                                <option value="">Select</option>
+                                <option value="Never">Never</option>
+                                <option value="Rarely">Rarely</option>
+                                <option value="Socially">Socially</option>
+                                <option value="Often">Often</option>
+                            </select>
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Smoking</label>
+                            <select id="editSmoking">
+                                <option value="">Select</option>
+                                <option value="Never">Never</option>
+                                <option value="Rarely">Rarely</option>
+                                <option value="Socially">Socially</option>
+                                <option value="Often">Often</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="edit-form-grid">
+                        <div class="edit-form-group">
+                            <label>Zodiac Sign</label>
+                            <select id="editZodiac">
+                                <option value="">Select</option>
+                                <option value="Aries">Aries</option>
+                                <option value="Taurus">Taurus</option>
+                                <option value="Gemini">Gemini</option>
+                                <option value="Cancer">Cancer</option>
+                                <option value="Leo">Leo</option>
+                                <option value="Virgo">Virgo</option>
+                                <option value="Libra">Libra</option>
+                                <option value="Scorpio">Scorpio</option>
+                                <option value="Sagittarius">Sagittarius</option>
+                                <option value="Capricorn">Capricorn</option>
+                                <option value="Aquarius">Aquarius</option>
+                                <option value="Pisces">Pisces</option>
+                            </select>
+                        </div>
+                        <div class="edit-form-group">
+                            <label>Kids</label>
+                            <select id="editKids">
+                                <option value="">Select</option>
+                                <option value="Don't have kids">Don't have kids</option>
+                                <option value="Have kids">Have kids</option>
+                                <option value="Want kids someday">Want kids someday</option>
+                                <option value="Not sure yet">Not sure yet</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="edit-profile-section">
+                    <h4>Interests</h4>
+                    <div class="edit-interests-grid" id="editInterestsGrid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelEditProfile">Cancel</button>
+                <button class="btn-primary" id="saveEditProfile"><i class="fas fa-check"></i> Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Edit Modal (inline edits) -->
+    <div class="modal-overlay" id="quickEditModal">
+        <div class="modal" style="max-width:440px;">
+            <div class="modal-header">
+                <h3 id="quickEditTitle">Edit</h3>
+                <button class="modal-close" onclick="document.getElementById('quickEditModal').classList.remove('active')"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="edit-form-group full-width">
+                    <label id="quickEditLabel">Value</label>
+                    <input type="text" id="quickEditInput" placeholder="Enter value...">
+                    <select id="quickEditSelect" style="display:none;"></select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="document.getElementById('quickEditModal').classList.remove('active')">Cancel</button>
+                <button class="btn-primary" id="quickEditSave"><i class="fas fa-check"></i> Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="dashboard.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Feed</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="#" class="mobile-nav-item">
+            <i class="fas fa-heart"></i>
+            <span>Matches</span>
+        </a>
+        <a href="profile.html" class="mobile-nav-item active">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script src="js/cookies.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/profile.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

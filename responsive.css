@@ -1,0 +1,2139 @@
+/* ============================================
+   DeltaConnect - Responsive Styles (Strengthened)
+   ============================================
+   Breakpoint Strategy:
+   - Desktop:           >= 1400px (large) / 1200-1399px (standard)
+   - Tablet Landscape:  1024px - 1199px
+   - Tablet Portrait:   768px - 1023px
+   - Mobile Landscape:  <= 900px and orientation: landscape
+   - Mobile Large:      600px - 767px
+   - Mobile Small:      <= 479px
+   ============================================ */
+
+/* ============================================
+   Large Desktop (1400px+)
+   ============================================ */
+@media (min-width: 1400px) {
+    .dashboard-main {
+        max-width: 1400px;
+    }
+
+    .admin-main {
+        max-width: 1400px;
+    }
+
+    .profile-body {
+        max-width: 1200px;
+    }
+
+    .feed-main {
+        max-width: 720px;
+    }
+
+    .hero-container {
+        max-width: 1300px;
+    }
+}
+
+/* ============================================
+   Desktop (1200px - 1399px)
+   ============================================ */
+@media (max-width: 1399px) {
+    .dashboard-main {
+        grid-template-columns: var(--sidebar-width) 1fr 280px;
+        gap: 20px;
+        padding-left: 24px;
+        padding-right: 24px;
+        max-width: 100%;
+    }
+
+    .admin-main {
+        padding: 24px;
+    }
+
+    .profile-body {
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .nav-center {
+        padding: 0 20px;
+    }
+
+    .dashboard-nav {
+        padding: 0 24px;
+    }
+
+    .people-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .admin-search-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chat-widget {
+        width: 360px;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ============================================
+   Tablet Landscape (1024px - 1199px)
+   ============================================ */
+@media (max-width: 1199px) {
+    /* --- Landing Page --- */
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+        padding: 0 32px;
+    }
+
+    .hero-content {
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-title {
+        font-size: 3rem;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+    }
+
+    .about-content {
+        max-width: 650px;
+        margin: 0 auto;
+    }
+
+    .about-buttons {
+        justify-content: center;
+    }
+
+    .testimonial-slider {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+    }
+
+    .section-container {
+        padding: 0 32px;
+    }
+
+    /* --- Dashboard --- */
+    .dashboard-main {
+        grid-template-columns: 220px 1fr 240px;
+        gap: 16px;
+        padding-left: 20px;
+        padding-right: 20px;
+        max-width: 100%;
+    }
+
+    .dashboard-nav {
+        padding: 0 20px;
+        height: var(--nav-height);
+    }
+
+    .nav-center {
+        padding: 0 16px;
+    }
+
+    .search-bar {
+        max-width: 380px;
+    }
+
+    .sidebar-left {
+        padding: 16px 12px;
+    }
+
+    .sidebar-right {
+        padding: 16px 12px;
+    }
+
+    .sidebar-section h3 {
+        font-size: 0.75rem;
+    }
+
+    .people-card-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .admin-search-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .chat-widget {
+        width: 340px;
+        right: 16px;
+    }
+
+    /* --- Auth --- */
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        display: none;
+    }
+
+    .auth-right {
+        padding: 40px 32px;
+        max-width: 520px;
+        margin: 0 auto;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* --- Admin --- */
+    .admin-main {
+        padding: 20px;
+    }
+}
+
+/* ============================================
+   Tablet Portrait (768px - 1023px)
+   ============================================ */
+@media (max-width: 1023px) {
+    /* --- Navigation --- */
+    .landing-nav .nav-links {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: block;
+    }
+
+    .mobile-menu.active {
+        display: flex;
+    }
+
+    /* --- Landing Page --- */
+    .hero-container {
+        gap: 32px;
+        padding: 0 24px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.05rem;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .hero-visual {
+        display: none;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .feature-card {
+        padding: 28px 24px;
+    }
+
+    .testimonial-slider {
+        grid-template-columns: 1fr;
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    .cta-content h2 {
+        font-size: 2rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+    }
+
+    .section-container {
+        padding: 0 24px;
+    }
+
+    /* --- Auth Pages --- */
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-left {
+        display: none;
+    }
+
+    .auth-right {
+        padding: 32px 24px;
+        max-width: 480px;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .interest-tag {
+        padding: 10px 16px;
+        font-size: 0.85rem;
+    }
+
+    /* --- Dashboard --- */
+    .dashboard-main {
+        grid-template-columns: 1fr;
+        padding-left: 16px;
+        padding-right: 16px;
+        padding-bottom: 80px;
+    }
+
+    .dashboard-nav {
+        height: auto;
+        min-height: var(--nav-height);
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px 16px;
+        align-content: center;
+    }
+
+    .dashboard-nav .nav-left {
+        order: 1;
+    }
+
+    .dashboard-nav .nav-right {
+        order: 2;
+        margin-left: auto;
+    }
+
+    .dashboard-nav .nav-center {
+        order: 3;
+        flex-basis: 100%;
+        padding: 0;
+    }
+
+    .search-bar {
+        max-width: none;
+        width: 100%;
+    }
+
+    .search-bar input {
+        min-height: 44px;
+        font-size: 0.95rem;
+    }
+
+    .search-results {
+        position: fixed;
+        top: 112px;
+        left: 16px;
+        right: 16px;
+        max-height: 55vh;
+        z-index: 1200;
+    }
+
+    .sidebar-left {
+        display: none;
+    }
+
+    .sidebar-right {
+        display: none;
+    }
+
+    .feed-main {
+        max-width: 680px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .mobile-nav {
+        display: flex;
+    }
+
+    .dashboard-main {
+        padding-bottom: 80px;
+    }
+
+    /* --- Post Cards --- */
+    .post-card {
+        border-radius: 12px;
+    }
+
+    .post-header,
+    .post-content,
+    .post-stats {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .post-actions {
+        padding: 8px 12px;
+    }
+
+    .create-post-card {
+        border-radius: 12px;
+    }
+
+    /* --- Chat --- */
+    .chat-widget {
+        display: block;
+        left: 12px;
+        right: 12px;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0));
+        width: auto;
+        border-radius: 12px;
+        max-height: calc(100vh - 150px);
+    }
+
+    .chat-body {
+        max-height: calc(100vh - 205px);
+    }
+
+    .chat-messages {
+        height: min(210px, 34vh);
+    }
+
+    /* --- Admin --- */
+    .admin-sidebar {
+        left: calc(-1 * var(--admin-sidebar-width));
+        transition: left 0.3s ease;
+    }
+
+    .admin-sidebar.active {
+        left: 0;
+    }
+
+    .admin-main {
+        margin-left: 0;
+        padding: 16px;
+    }
+
+    .admin-sidebar-toggle {
+        display: block;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-search-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-input {
+        width: 100%;
+    }
+
+    /* --- Profile --- */
+    .profile-body {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .profile-left-col {
+        order: 2;
+    }
+
+    .profile-right-col {
+        order: 1;
+    }
+
+    .profile-header-info {
+        flex-direction: column;
+        gap: 16px;
+        padding: 76px 20px 0;
+    }
+
+    .profile-header-actions {
+        width: 100%;
+    }
+
+    .profile-header-actions .btn-primary,
+    .profile-header-actions .btn-secondary {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .profile-tabs {
+        padding: 0 16px;
+    }
+
+    .profile-avatar-wrapper {
+        left: 20px;
+    }
+
+    .profile-avatar-large {
+        width: 130px;
+        height: 130px;
+    }
+
+    .profile-avatar-large span {
+        font-size: 3rem;
+    }
+
+    .profile-cover-photo {
+        height: 280px;
+    }
+
+    .edit-interests-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+}
+
+/* ============================================
+   Mobile Landscape Mode
+   Covers iPhones / Android phones in landscape
+   where vertical space is limited
+   ============================================ */
+@media (max-width: 900px) and (orientation: landscape) {
+    /* --- Navigation --- */
+    .landing-nav {
+        padding: 8px 0;
+    }
+
+    .dashboard-nav {
+        min-height: 52px;
+        padding: 4px 12px;
+        gap: 4px;
+    }
+
+    .dashboard-nav .nav-center {
+        order: 3;
+        flex-basis: 80%;
+    }
+
+    .search-bar input {
+        min-height: 36px;
+        font-size: 0.85rem;
+    }
+
+    .search-results {
+        top: 90px;
+        max-height: 40vh;
+    }
+
+    .mobile-nav {
+        height: 52px;
+        padding: 4px 8px;
+    }
+
+    .mobile-nav-item i {
+        font-size: 1.1rem;
+    }
+
+    .mobile-nav-item span {
+        font-size: 0.6rem;
+    }
+
+    /* --- Hero --- */
+    .hero {
+        min-height: 0;
+        padding: 60px 0 40px;
+    }
+
+    .hero-container {
+        gap: 16px;
+        padding: 0 24px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .hero-buttons {
+        flex-direction: row;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-secondary {
+        padding: 8px 20px;
+        font-size: 0.85rem;
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .stat-number {
+        font-size: 1.2rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    /* --- Sections --- */
+    .section {
+        padding: 40px 0;
+    }
+
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .feature-card {
+        padding: 16px 14px;
+    }
+
+    .feature-card h3 {
+        font-size: 0.95rem;
+    }
+
+    .feature-card p {
+        font-size: 0.8rem;
+    }
+
+    .testimonial-slider {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    /* --- Dashboard --- */
+    .dashboard-main {
+        padding-top: 90px;
+        padding-left: 12px;
+        padding-right: 12px;
+        padding-bottom: 60px;
+    }
+
+    .feed-main {
+        max-width: 100%;
+    }
+
+    .post-header,
+    .post-content,
+    .post-stats {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .post-card {
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    .create-post-card {
+        border-radius: 10px;
+        margin-bottom: 12px;
+    }
+
+    .post-content-text {
+        font-size: 0.9rem;
+    }
+
+    .post-action {
+        min-width: 60px;
+        font-size: 0.8rem;
+    }
+
+    .post-action i {
+        font-size: 0.9rem;
+    }
+
+    .stories-scroll {
+        gap: 6px;
+    }
+
+    .story-card {
+        min-width: 72px;
+        height: 110px;
+    }
+
+    .story-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .story-name {
+        font-size: 0.6rem;
+    }
+
+    /* --- Auth --- */
+    .auth-right {
+        padding: 20px 16px;
+    }
+
+    .auth-form-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .auth-form-header p {
+        font-size: 0.85rem;
+    }
+
+    .form-group label {
+        font-size: 0.85rem;
+    }
+
+    .form-group input {
+        min-height: 40px;
+        font-size: 0.9rem;
+    }
+
+    .social-login {
+        flex-direction: row;
+    }
+
+    .social-btn {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .interest-tag {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .signup-progress {
+        font-size: 0.7rem;
+    }
+
+    .progress-step span {
+        font-size: 0.6rem;
+    }
+
+    .progress-step {
+        padding: 4px 0;
+    }
+
+    /* --- Chat --- */
+    .chat-widget {
+        top: 60px;
+        bottom: calc(48px + env(safe-area-inset-bottom, 0));
+        left: 8px;
+        right: 8px;
+        border-radius: 10px;
+    }
+
+    .chat-body {
+        max-height: calc(100vh - 110px);
+    }
+
+    .chat-messages {
+        height: 24vh;
+        min-height: 100px;
+    }
+
+    .chat-input-area input {
+        min-height: 36px;
+        font-size: 0.85rem;
+    }
+
+    .chat-header h3 {
+        font-size: 0.9rem;
+    }
+
+    .stories-container {
+        display: none;
+    }
+
+    .modal {
+        max-height: 86vh;
+    }
+
+    /* --- Buttons --- */
+    .btn-primary,
+    .btn-secondary {
+        padding: 8px 18px;
+        font-size: 0.85rem;
+    }
+
+    .btn-large {
+        padding: 10px 24px;
+        font-size: 0.95rem;
+    }
+
+    /* --- Admin --- */
+    .admin-topbar {
+        padding: 8px 16px;
+    }
+
+    .admin-topbar-left h2 {
+        font-size: 1rem;
+    }
+
+    .table-responsive {
+        font-size: 0.8rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 8px 10px;
+    }
+
+    /* --- Profile --- */
+    .profile-cover-photo {
+        height: 160px;
+    }
+
+    .profile-avatar-wrapper {
+        left: 16px;
+    }
+
+    .profile-avatar-large {
+        width: 80px;
+        height: 80px;
+        border-width: 3px;
+    }
+
+    .profile-avatar-large span {
+        font-size: 1.8rem;
+    }
+
+    .profile-header-info {
+        padding: 44px 16px 0;
+    }
+
+    .profile-name-section h1 {
+        font-size: 1.3rem;
+    }
+
+    .profile-name-section p {
+        font-size: 0.85rem;
+    }
+
+    .profile-tabs {
+        overflow-x: auto;
+        padding: 0 12px;
+    }
+
+    .profile-tab {
+        padding: 8px 12px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .friends-grid-full {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .photo-gallery,
+    .photo-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Short mobile screens AND landscape (existing, enhanced) */
+@media (max-height: 620px) and (max-width: 900px) {
+    .chat-widget {
+        top: 60px;
+        bottom: calc(48px + env(safe-area-inset-bottom, 0));
+    }
+
+    .chat-body {
+        max-height: calc(100vh - 110px);
+    }
+
+    .chat-messages {
+        height: 24vh;
+        min-height: 110px;
+    }
+
+    .stories-container {
+        display: none;
+    }
+
+    .modal {
+        max-height: 86vh;
+    }
+
+    .hero {
+        padding: 40px 0 24px;
+    }
+
+    .hero-title {
+        font-size: 1.8rem;
+    }
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   Mobile Large (600px - 767px)
+   ============================================ */
+@media (max-width: 767px) {
+    /* --- Landing Page --- */
+    .hero {
+        padding: 60px 0;
+    }
+
+    .hero-container {
+        gap: 24px;
+        padding: 0 20px;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-secondary {
+        justify-content: center;
+        padding: 14px 24px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .stat-number {
+        font-size: 1.3rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.8rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .feature-card {
+        padding: 24px 20px;
+    }
+
+    .about-image-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .about-img {
+        min-height: 120px;
+    }
+
+    .about-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .about-content p {
+        font-size: 0.95rem;
+    }
+
+    .testimonial-slider {
+        grid-template-columns: 1fr;
+    }
+
+    .testimonial-card {
+        padding: 24px 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .footer-section h4 {
+        font-size: 1rem;
+    }
+
+    .section-container {
+        padding: 0 20px;
+    }
+
+    /* --- Auth --- */
+    .auth-form-container {
+        max-width: 100%;
+    }
+
+    .auth-right {
+        padding: 24px 20px;
+    }
+
+    .social-login {
+        flex-direction: column;
+    }
+
+    .social-btn {
+        justify-content: center;
+        padding: 12px 16px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .interest-tag {
+        padding: 12px 14px;
+    }
+
+    .signup-progress {
+        font-size: 0.75rem;
+        overflow-x: auto;
+    }
+
+    .progress-step span {
+        font-size: 0.65rem;
+    }
+
+    .progress-step {
+        min-width: 0;
+        flex-shrink: 0;
+    }
+
+    .auth-form-header h2 {
+        font-size: 1.5rem;
+    }
+
+    /* --- Dashboard --- */
+    .dashboard-nav {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .nav-center {
+        padding: 0 8px;
+    }
+
+    .nav-user span {
+        display: none;
+    }
+
+    .search-bar input {
+        font-size: 0.85rem;
+        min-height: 42px;
+    }
+
+    .advanced-search-panel {
+        width: 100%;
+        right: -100%;
+    }
+
+    .dashboard-main {
+        padding-top: 136px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .search-result-item {
+        align-items: flex-start;
+    }
+
+    .search-result-actions {
+        flex-direction: row;
+        margin-left: auto;
+    }
+
+    .people-results-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .people-card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .people-card-actions button {
+        flex-basis: 100%;
+    }
+
+    .post-card,
+    .create-post-card,
+    .people-card,
+    .people-results-header {
+        border-radius: 10px;
+    }
+
+    .post-header,
+    .post-content,
+    .post-stats {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .post-actions {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .post-action {
+        min-width: 96px;
+        font-size: 0.85rem;
+    }
+
+    .create-post-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .create-post-input {
+        width: 100%;
+    }
+
+    /* --- Chat --- */
+    .chat-widget {
+        left: 12px;
+        right: 12px;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0));
+    }
+
+    .chat-messages {
+        height: min(190px, 30vh);
+    }
+
+    .chat-message {
+        max-width: 88%;
+    }
+
+    /* --- Stories --- */
+    .stories-scroll {
+        gap: 8px;
+    }
+
+    .story-card {
+        min-width: 84px;
+        height: 140px;
+    }
+
+    .story-name {
+        font-size: 0.65rem;
+    }
+
+    /* --- Admin --- */
+    .admin-topbar {
+        padding: 12px 16px;
+    }
+
+    .admin-topbar-left h2 {
+        font-size: 1.1rem;
+    }
+
+    .admin-search-mini {
+        display: none;
+    }
+
+    .admin-user span {
+        display: none;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-info h3 {
+        font-size: 1.3rem;
+    }
+
+    .admin-search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-table {
+        font-size: 0.8rem;
+    }
+
+    .admin-table th,
+    .admin-table td {
+        padding: 10px 12px;
+    }
+
+    .device-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .table-responsive {
+        margin: 0;
+        overflow-x: auto;
+    }
+
+    /* --- Profile --- */
+    .profile-body {
+        padding: 12px 10px;
+    }
+
+    .profile-card {
+        padding: 16px;
+    }
+
+    .profile-cover-photo {
+        height: 220px;
+    }
+
+    .profile-avatar-large {
+        width: 110px;
+        height: 110px;
+    }
+
+    .profile-avatar-large span {
+        font-size: 2.5rem;
+    }
+
+    .profile-avatar-wrapper {
+        left: 16px;
+        bottom: -50px;
+    }
+
+    .profile-header-info {
+        padding: 60px 16px 0;
+    }
+
+    .profile-name-section h1 {
+        font-size: 1.5rem;
+    }
+
+    .profile-name-section p {
+        font-size: 0.9rem;
+    }
+
+    .profile-quick-info {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .profile-tab {
+        padding: 12px 14px;
+        font-size: 0.85rem;
+    }
+
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-interests-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dating-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .friends-grid-full {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .photo-gallery,
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   Mobile Small (up to 479px)
+   ============================================ */
+@media (max-width: 479px) {
+    /* --- Navigation --- */
+    .nav-container {
+        padding: 0 12px;
+    }
+
+    .logo span {
+        font-size: 1.1rem;
+    }
+
+    .logo i {
+        font-size: 1.3rem;
+    }
+
+    .mobile-menu {
+        padding: 12px 16px;
+    }
+
+    .mobile-menu a {
+        padding: 10px 0;
+        font-size: 0.9rem;
+    }
+
+    /* --- Landing --- */
+    .hero {
+        padding: 40px 0;
+    }
+
+    .hero-container {
+        padding: 0 16px;
+        gap: 20px;
+    }
+
+    .hero-title {
+        font-size: 1.7rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .hero-buttons .btn-primary,
+    .hero-buttons .btn-secondary {
+        padding: 12px 20px;
+        font-size: 0.9rem;
+    }
+
+    .hero-stats {
+        gap: 16px;
+    }
+
+    .stat-number {
+        font-size: 1.1rem;
+    }
+
+    .stat-label {
+        font-size: 0.7rem;
+    }
+
+    .section-container {
+        padding: 0 16px;
+    }
+
+    .section-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .feature-card {
+        padding: 20px 16px;
+    }
+
+    .feature-card h3 {
+        font-size: 1rem;
+    }
+
+    .feature-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 1.2rem;
+    }
+
+    .cta-content h2 {
+        font-size: 1.6rem;
+    }
+
+    .cta-content p {
+        font-size: 0.9rem;
+    }
+
+    .btn-primary, .btn-secondary {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .btn-large {
+        padding: 12px 28px;
+        font-size: 1rem;
+    }
+
+    /* --- Auth --- */
+    .auth-right {
+        padding: 24px 16px;
+    }
+
+    .auth-form-header h2 {
+        font-size: 1.5rem;
+    }
+
+    .auth-form-header p {
+        font-size: 0.85rem;
+    }
+
+    .form-group input {
+        min-height: 44px;
+        font-size: 0.9rem;
+        padding: 10px 14px;
+    }
+
+    .form-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .interests-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .interest-tag {
+        padding: 10px 12px;
+        font-size: 0.8rem;
+    }
+
+    .social-btn {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+
+    /* --- Dashboard --- */
+    .create-post-actions {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-main {
+        padding-left: 10px;
+        padding-right: 10px;
+        padding-top: 128px;
+    }
+
+    .nav-icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+    .nav-icon-btn i {
+        font-size: 1rem;
+    }
+
+    .nav-left .logo span {
+        display: none;
+    }
+
+    .nav-left .logo i {
+        font-size: 1.4rem;
+    }
+
+    .chat-widget {
+        left: 8px;
+        right: 8px;
+        bottom: calc(68px + env(safe-area-inset-bottom, 0));
+    }
+
+    .chat-messages {
+        height: min(190px, 32vh);
+    }
+
+    .chat-message {
+        max-width: 90%;
+    }
+
+    .post-action-btn {
+        font-size: 0.8rem;
+        padding: 6px;
+    }
+
+    .stories-scroll {
+        gap: 8px;
+    }
+
+    .story-card {
+        min-width: 80px;
+        height: 130px;
+    }
+
+    .story-avatar {
+        width: 38px;
+        height: 38px;
+    }
+
+    .create-post-top {
+        align-items: flex-start;
+    }
+
+    .create-post-input {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+    }
+
+    .create-post-input span {
+        font-size: 0.9rem;
+    }
+
+    .post-content-text {
+        font-size: 0.9rem;
+    }
+
+    .post-action {
+        font-size: 0.8rem;
+        min-width: 72px;
+    }
+
+    .post-action i {
+        font-size: 0.9rem;
+    }
+
+    .post-header {
+        padding: 12px 12px;
+    }
+
+    .post-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .post-username {
+        font-size: 0.85rem;
+    }
+
+    .post-time {
+        font-size: 0.7rem;
+    }
+
+    .post-card,
+    .create-post-card {
+        border-radius: 8px;
+    }
+
+    /* --- Mobile Nav --- */
+    .mobile-nav-item span {
+        font-size: 0.6rem;
+    }
+
+    .mobile-nav-item i {
+        font-size: 1rem;
+    }
+
+    .mobile-nav {
+        height: 56px;
+        padding: 4px 8px;
+    }
+
+    /* --- Admin Table Scroll --- */
+    .table-responsive {
+        margin: 0 -8px;
+    }
+
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .admin-topbar {
+        padding: 10px 12px;
+    }
+
+    .admin-card {
+        padding: 14px;
+    }
+
+    /* --- Profile --- */
+    .profile-body {
+        padding: 10px 8px;
+    }
+
+    .profile-card {
+        padding: 14px;
+    }
+
+    .profile-cover-photo {
+        height: 180px;
+    }
+
+    .profile-avatar-large {
+        width: 96px;
+        height: 96px;
+        border-width: 4px;
+    }
+
+    .profile-avatar-large span {
+        font-size: 2rem;
+    }
+
+    .profile-avatar-wrapper {
+        left: 12px;
+        bottom: -44px;
+    }
+
+    .profile-name-section h1 {
+        font-size: 1.3rem;
+    }
+
+    .profile-header-info {
+        padding: 54px 12px 0;
+    }
+
+    .profile-header-actions {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .profile-header-actions .btn-primary,
+    .profile-header-actions .btn-secondary {
+        font-size: 0.85rem;
+        padding: 10px 16px;
+    }
+
+    .profile-tabs {
+        padding: 0 8px;
+    }
+
+    .profile-tab {
+        padding: 10px 10px;
+        font-size: 0.8rem;
+    }
+
+    .photo-gallery,
+    .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .friends-grid-full {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-interests-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .edit-section h3 {
+        font-size: 1rem;
+    }
+
+    .profile-quick-info span {
+        font-size: 0.8rem;
+    }
+}
+
+/* ============================================
+   Print Styles
+   ============================================ */
+@media print {
+    .landing-nav,
+    .dashboard-nav,
+    .admin-sidebar,
+    .mobile-nav,
+    .chat-widget,
+    .particles {
+        display: none !important;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    .dashboard-main,
+    .admin-main {
+        margin: 0;
+        padding: 0;
+    }
+}
+
+/* ============================================
+   Dark Mode Support (Future)
+   ============================================ */
+@media (prefers-color-scheme: dark) {
+    /* Placeholder for dark mode */
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .animate-on-scroll {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ============================================
+   High Contrast
+   ============================================ */
+@media (prefers-contrast: high) {
+    :root {
+        --gray-400: #555;
+        --gray-500: #444;
+    }
+}
+
+/* ============================================
+   Touch Device Optimization
+   ============================================ */
+@media (hover: none) and (pointer: coarse) {
+    .btn-primary:hover,
+    .btn-secondary:hover {
+        transform: none;
+    }
+
+    .feature-card:hover {
+        transform: none;
+    }
+
+    .floating-card {
+        animation: none;
+    }
+
+    /* Touch-friendly tap targets */
+    .nav-icon-btn,
+    .admin-menu-item,
+    .sidebar-menu-item,
+    .profile-tab,
+    .mobile-nav-item,
+    .social-btn,
+    .dropdown-item {
+        cursor: default;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Remove sticky hover states on touch */
+    .btn-primary::after,
+    .btn-secondary::after {
+        display: none;
+    }
+
+    /* Increase touch targets on small elements */
+    .interest-tag,
+    .post-action,
+    .story-card {
+        cursor: default;
+    }
+
+    /* Prevent double-tap zoom on interactive elements */
+    button,
+    a,
+    select,
+    input[type="checkbox"],
+    input[type="radio"] {
+        touch-action: manipulation;
+    }
+
+    /* Disable callout on long-press for better UX */
+    * {
+        -webkit-touch-callout: none;
+    }
+}
+
+/* ============================================
+   iOS Safari Specific Fixes
+   ============================================ */
+@supports (-webkit-overflow-scrolling: touch) {
+    /* Smooth scrolling for iOS overflow containers */
+    .stories-scroll,
+    .profile-tabs,
+    .admin-content,
+    .notif-list,
+    .chat-messages,
+    .activity-timeline,
+    .table-responsive {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* iOS input appearance reset */
+    input,
+    textarea,
+    select {
+        -webkit-appearance: none;
+        appearance: none;
+        border-radius: var(--radius-sm, 8px);
+    }
+
+    /* Remove iOS inner shadow on inputs */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="search"],
+    input[type="url"],
+    input[type="tel"],
+    input[type="number"],
+    textarea {
+        -webkit-appearance: none;
+        appearance: none;
+    }
+
+    /* Fix for iOS select elements */
+    select {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23667eea' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 36px;
+    }
+
+    /* Fix 100vh issue on iOS Safari (address bar) */
+    .chat-widget,
+    .modal,
+    .admin-sidebar,
+    .dashboard-nav {
+        /* Use max-height instead of 100vh for critical elements */
+        max-height: -webkit-fill-available;
+    }
+
+    /* Safe area insets for iPhone X+ */
+    .landing-nav,
+    .dashboard-nav,
+    .mobile-nav,
+    .admin-sidebar,
+    .auth-container {
+        padding-left: max(16px, env(safe-area-inset-left, 0));
+        padding-right: max(16px, env(safe-area-inset-right, 0));
+    }
+}
+
+/* ============================================
+   Retina & HiDPI Display Optimization
+   ============================================ */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    /* Sharper text rendering for high-DPI screens */
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Ensure icons are crisp at 2x+ resolutions */
+    .logo img,
+    .profile-avatar-large img,
+    .profile-avatar img,
+    .story-avatar img,
+    .admin-user img,
+    .nav-user img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+
+    /* Thinner borders look better on retina */
+    .profile-avatar-large,
+    .profile-avatar,
+    .story-avatar {
+        border-width: 2px;
+    }
+}
+
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 288dpi) {
+    /* Extra fine detail for 3x displays (modern iPhones) */
+    .profile-card,
+    .feature-card,
+    .testimonial-card,
+    .post-card,
+    .sidebar-card {
+        border-width: 0.5px;
+    }
+
+    .search-bar input,
+    .admin-search-mini input,
+    .friend-search-mini input {
+        border-width: 0.5px;
+    }
+}
+
+/* ============================================
+   Smooth Scrolling (where supported)
+   ============================================ */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    /* Enhanced parallax-like scroll effect for landing */
+    .landing-page .hero-visual {
+        transform: translateZ(0);
+    }
+}
+
+/* ============================================
+   Wide / Ultra-Wide Desktop (2560px+)
+   ============================================ */
+@media (min-width: 1920px) {
+    .hero-container {
+        max-width: 1400px;
+    }
+
+    .feed-main {
+        max-width: 800px;
+    }
+
+    .profile-body {
+        max-width: 1400px;
+    }
+
+    .admin-main {
+        max-width: 1600px;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.35rem;
+    }
+}
+
+/* ============================================
+   Chat Widget Full-Screen on Mobile
+   ============================================ */
+@media (max-width: 767px) {
+    .chat-widget.open .chat-body {
+        max-height: calc(100vh - 130px);
+    }
+
+    .chat-window.active {
+        flex: 1;
+        min-height: 0;
+    }
+
+    .chat-window.active .chat-messages {
+        flex: 1;
+        height: auto;
+        min-height: 200px;
+    }
+
+    .chat-window.active ~ .chat-list {
+        display: none;
+    }
+
+    .chat-emoji-picker.active {
+        max-height: 160px;
+        overflow-y: auto;
+    }
+
+    .emoji-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+
+    .chat-compose {
+        flex-wrap: nowrap;
+    }
+
+    .chat-emoji-toggle {
+        padding: 4px 6px;
+        font-size: 1rem;
+    }
+
+    .chat-compose input {
+        min-width: 0;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+
+    .chat-back-btn {
+        padding: 4px 6px;
+    }
+
+    .chat-window-header {
+        min-height: 44px;
+        padding: 8px 10px;
+        gap: 4px;
+    }
+
+    .chat-window-user strong {
+        font-size: 0.85rem;
+    }
+
+    .chat-window-user small {
+        font-size: 0.7rem;
+    }
+}
+
+/* Extra small mobile (<= 374px) */
+@media (max-width: 374px) {
+    .chat-widget {
+        left: 4px;
+        right: 4px;
+        border-radius: 8px;
+    }
+
+    .emoji-grid {
+        grid-template-columns: repeat(7, 1fr);
+        gap: 1px;
+    }
+
+    .emoji-btn {
+        font-size: 1rem;
+        padding: 4px;
+    }
+
+    .chat-bubble {
+        padding: 7px 10px;
+        font-size: 0.82rem;
+    }
+
+    .chat-compose input {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+    }
+
+    .chat-profile-btn {
+        display: none;
+    }
+}
+
+/* ============================================
+   Chat Widget Tablet Landscape Enhancements
+   ============================================ */
+@media (min-width: 768px) and (max-width: 1023px) and (orientation: landscape) {
+    .chat-widget {
+        width: 380px;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    .chat-messages {
+        height: 260px;
+    }
+}
+
+/* ============================================
+   iPad Pro / Large Tablet Enhancements
+   ============================================ */
+@media (min-width: 1024px) and (max-width: 1366px) and (-webkit-min-device-pixel-ratio: 2) {
+    .chat-widget {
+        width: 380px;
+    }
+
+    .chat-messages {
+        height: 280px;
+    }
+}
+
+/* ============================================
+   Desktop Chat Widget Fixed Position
+   ============================================ */
+@media (min-width: 1024px) {
+    .chat-widget {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 380px;
+        z-index: 1000;
+        border-radius: 16px;
+        box-shadow: var(--shadow-lg);
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .chat-widget .chat-body.collapsed {
+        display: none;
+    }
+
+    .chat-messages {
+        height: 300px;
+    }
+}
+
+/* ============================================
+   Chat Widget Landscape Phone Optimization
+   ============================================ */
+@media (max-width: 900px) and (orientation: landscape) {
+    .chat-widget {
+        position: fixed;
+        top: 52px;
+        bottom: 8px;
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-height: calc(100vh - 60px);
+        border-radius: 10px;
+    }
+
+    .chat-body {
+        max-height: calc(100vh - 110px);
+        display: flex;
+        flex-direction: row;
+    }
+
+    .chat-body > .chat-list {
+        width: 200px;
+        border-right: 1px solid var(--gray-100);
+        flex-shrink: 0;
+        overflow-y: auto;
+    }
+
+    .chat-window.active {
+        flex: 1;
+    }
+
+    .chat-messages {
+        height: calc(100vh - 180px);
+    }
+
+    .chat-emoji-picker {
+        position: absolute;
+        bottom: 54px;
+        left: 200px;
+        right: 0;
+    }
+}

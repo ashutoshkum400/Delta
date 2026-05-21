@@ -1,0 +1,13 @@
+# ============================================
+# DeltaConnect - Docker ignore rules
+# ============================================
+
+node_modules
+npm-debug.log
+.env
+.git
+.gitignore
+.vscode
+screenshots
+server/.env
+*.md

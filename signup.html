@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="Sign up for DeltaConnect - Join millions finding genuine connections on our social & dating platform.">
+    <link rel="manifest" href="manifest.json">
+    <title>Sign Up - DeltaConnect</title>
+    <!-- 👇 Node.js API server (Socket.IO real-time) — Render/Railway/Koyeb par deploy karein -->
+    <script>window.DELTA_API_URL = 'https://YOUR-RENDER-APP.onrender.com';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <div class="particles" id="particles"></div>
+
+    <div class="auth-container">
+        <div class="auth-left animate-fade-in-left signup-left">
+            <div class="auth-brand">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-heart-circle-check"></i>
+                    <span>DeltaConnect</span>
+                </a>
+            </div>
+            <div class="auth-illustration">
+                <div class="auth-visual">
+                    <div class="auth-floating-hearts">
+                        <i class="fas fa-heart heart-1"></i>
+                        <i class="fas fa-heart heart-2"></i>
+                        <i class="fas fa-heart heart-3"></i>
+                        <i class="fas fa-heart heart-4"></i>
+                        <i class="fas fa-heart heart-5"></i>
+                    </div>
+                    <h2>Join the Community</h2>
+                    <p>Create your profile and start connecting with amazing people around the world.</p>
+                    <div class="auth-stats-mini">
+                        <div><strong>Free</strong><br>Forever</div>
+                        <div><strong>30 Sec</strong><br>Sign Up</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-right animate-fade-in-right">
+            <div class="auth-form-container">
+                <div class="auth-form-header">
+                    <h2>Create Account</h2>
+                    <p>Fill in your details to get started.</p>
+                </div>
+
+                <!-- Step Progress -->
+                <div class="signup-progress">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span>Basic Info</span>
+                    </div>
+                    <div class="progress-line"><div class="progress-fill" id="progressFill1"></div></div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span>Profile</span>
+                    </div>
+                    <div class="progress-line"><div class="progress-fill" id="progressFill2"></div></div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span>Interests</span>
+                    </div>
+                </div>
+
+                <form id="signupForm" class="auth-form">
+                    <!-- Step 1: Basic Info -->
+                    <div class="signup-step active" id="step1">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <input type="text" id="firstName" placeholder="First Name" required>
+                                <div class="input-focus-border"></div>
+                            </div>
+                            <div class="form-group">
+                                <div class="input-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <input type="text" id="lastName" placeholder="Last Name" required>
+                                <div class="input-focus-border"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <input type="email" id="signupEmail" placeholder="Email Address" required>
+                            <div class="input-focus-border"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="signupPassword" placeholder="Password (min 8 characters)" required minlength="8">
+                            <button type="button" class="toggle-password" id="toggleSignupPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <div class="input-focus-border"></div>
+                            <div class="password-strength" id="passwordStrength">
+                                <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+                                <span id="strengthText">Password Strength</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                            <div class="input-focus-border"></div>
+                        </div>
+
+                        <button type="button" class="btn-primary btn-full" onclick="nextStep(2)">
+                            Next Step <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Profile Details -->
+                    <div class="signup-step" id="step2">
+                        <div class="form-group">
+                            <label class="form-label">Profile Photo</label>
+                            <div class="avatar-upload" id="avatarUpload">
+                                <div class="avatar-preview" id="avatarPreview">
+                                    <i class="fas fa-camera"></i>
+                                    <span>Upload Photo</span>
+                                </div>
+                                <input type="file" id="avatarInput" accept="image/*" hidden>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <div class="input-icon">
+                                    <i class="fas fa-calendar"></i>
+                                </div>
+                                <input type="date" id="dob" placeholder="Date of Birth" required>
+                                <div class="input-focus-border"></div>
+                            </div>
+                            <div class="form-group">
+                                <select id="gender" required>
+                                    <option value="" disabled selected>Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="non-binary">Non-Binary</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="input-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <input type="text" id="location" placeholder="City, Country" required>
+                            <div class="input-focus-border"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea id="bio" placeholder="Tell us about yourself..." maxlength="300"></textarea>
+                            <div class="char-count"><span id="bioCount">0</span>/300</div>
+                        </div>
+
+                        <div class="form-group">
+                            <select id="lookingFor">
+                                <option value="" disabled selected>Looking For</option>
+                                <option value="friends">Friends</option>
+                                <option value="dating">Dating</option>
+                                <option value="networking">Networking</option>
+                                <option value="relationships">Long-term Relationships</option>
+                                <option value="casual">Casual</option>
+                            </select>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="btn-secondary" onclick="prevStep(1)">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="button" class="btn-primary" onclick="nextStep(3)">
+                                Next Step <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Interests -->
+                    <div class="signup-step" id="step3">
+                        <div class="form-group">
+                            <label class="form-label">Select Your Interests (min 3)</label>
+                            <div class="interests-grid" id="interestsGrid">
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="travel" name="interests">
+                                    <span><i class="fas fa-plane"></i> Travel</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="music" name="interests">
+                                    <span><i class="fas fa-music"></i> Music</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="sports" name="interests">
+                                    <span><i class="fas fa-futbol"></i> Sports</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="cooking" name="interests">
+                                    <span><i class="fas fa-utensils"></i> Cooking</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="photography" name="interests">
+                                    <span><i class="fas fa-camera-retro"></i> Photography</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="reading" name="interests">
+                                    <span><i class="fas fa-book"></i> Reading</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="gaming" name="interests">
+                                    <span><i class="fas fa-gamepad"></i> Gaming</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="fitness" name="interests">
+                                    <span><i class="fas fa-dumbbell"></i> Fitness</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="art" name="interests">
+                                    <span><i class="fas fa-palette"></i> Art</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="movies" name="interests">
+                                    <span><i class="fas fa-film"></i> Movies</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="tech" name="interests">
+                                    <span><i class="fas fa-laptop-code"></i> Tech</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="nature" name="interests">
+                                    <span><i class="fas fa-leaf"></i> Nature</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="dancing" name="interests">
+                                    <span><i class="fas fa-person-walking"></i> Dancing</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="pets" name="interests">
+                                    <span><i class="fas fa-paw"></i> Pets</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="fashion" name="interests">
+                                    <span><i class="fas fa-shirt"></i> Fashion</span>
+                                </label>
+                                <label class="interest-tag">
+                                    <input type="checkbox" value="yoga" name="interests">
+                                    <span><i class="fas fa-spa"></i> Yoga</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="agreeTerms" required>
+                                <span class="checkmark"></span>
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+
+                        <div class="step-buttons">
+                            <button type="button" class="btn-secondary" onclick="prevStep(2)">
+                                <i class="fas fa-arrow-left"></i> Back
+                            </button>
+                            <button type="submit" class="btn-primary btn-glow" id="signupBtn">
+                                <span class="btn-text"><i class="fas fa-heart"></i> Create Account</span>
+                                <span class="btn-loader" style="display:none;">
+                                    <i class="fas fa-circle-notch fa-spin"></i>
+                                </span>
+                            </button>
+                        </div>
+
+                        <div class="form-message" id="signupMessage"></div>
+                    </div>
+                </form>
+
+                <div class="auth-switch">
+                    <p>Already have an account? <a href="login.html">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/cookies.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

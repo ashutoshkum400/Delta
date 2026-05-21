@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="DeltaConnect Dashboard - Connect with people, find matches, and grow your network.">
+    <link rel="manifest" href="manifest.json">
+    <title>Dashboard - DeltaConnect</title>
+    <!-- 👇 Node.js API server (Socket.IO real-time) — Render/Railway/Koyeb par deploy karein -->
+    <script>window.DELTA_API_URL = 'https://YOUR-RENDER-APP.onrender.com';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Top Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-left">
+            <a href="index.html" class="logo">
+                <i class="fas fa-heart-circle-check"></i>
+                <span>DeltaConnect</span>
+            </a>
+        </div>
+        <div class="nav-center">
+            <div class="search-bar" id="searchBar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search people, posts, interests...">
+                <div class="search-filters-toggle" id="searchFiltersToggle">
+                    <i class="fas fa-sliders"></i>
+                </div>
+                <div class="search-results" id="searchResults"></div>
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-icon-btn" id="notifBtn">
+                <i class="fas fa-bell"></i>
+                <span class="badge" id="notifBadge">3</span>
+                <div class="dropdown notifications-dropdown" id="notifDropdown">
+                    <h3>Notifications</h3>
+                    <div class="notif-list" id="notifList">
+                        <div class="notif-item unread">
+                            <div class="notif-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+                            <div class="notif-content">
+                                <p><strong>Sarah</strong> liked your post</p>
+                                <span class="notif-time">2 min ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-item unread">
+                            <div class="notif-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+                            <div class="notif-content">
+                                <p><strong>James</strong> sent you a message</p>
+                                <span class="notif-time">15 min ago</span>
+                            </div>
+                        </div>
+                        <div class="notif-item">
+                            <div class="notif-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+                            <div class="notif-content">
+                                <p><strong>5 people</strong> viewed your profile</p>
+                                <span class="notif-time">1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#" class="notif-view-all">View All Notifications</a>
+                </div>
+            </div>
+            <div class="nav-icon-btn" id="msgBtn">
+                <i class="fas fa-comment-dots"></i>
+                <span class="badge">5</span>
+            </div>
+            <div class="nav-user" id="navUser">
+                <div class="nav-avatar" id="navAvatar"></div>
+                <span id="navUserName">User</span>
+                <i class="fas fa-chevron-down"></i>
+                <div class="dropdown user-dropdown" id="userDropdown">
+                    <a href="profile.html" id="myProfileLink"><i class="fas fa-user"></i> My Profile</a>
+                    <a href="profile.html#edit" id="editProfileLink"><i class="fas fa-edit"></i> Edit Profile</a>
+                    <a href="#"><i class="fas fa-cog"></i> Settings</a>
+                    <a href="#"><i class="fas fa-moon"></i> Dark Mode</a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Advanced Search Panel -->
+    <div class="advanced-search-panel" id="advancedSearchPanel">
+        <div class="search-panel-header">
+            <h3><i class="fas fa-search"></i> Advanced Search</h3>
+            <button class="close-panel" id="closeSearchPanel"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="search-panel-body">
+            <div class="search-filter-group">
+                <label>Name</label>
+                <input type="text" id="searchName" placeholder="Search by name...">
+            </div>
+            <div class="search-filter-group">
+                <label>Location</label>
+                <input type="text" id="searchLocation" placeholder="City or Country...">
+            </div>
+            <div class="search-filter-group">
+                <label>Age Range</label>
+                <div class="range-inputs">
+                    <input type="number" id="searchAgeMin" placeholder="Min" min="18" max="100">
+                    <span>to</span>
+                    <input type="number" id="searchAgeMax" placeholder="Max" min="18" max="100">
+                </div>
+            </div>
+            <div class="search-filter-group">
+                <label>Gender</label>
+                <select id="searchGender">
+                    <option value="">All Genders</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="non-binary">Non-Binary</option>
+                </select>
+            </div>
+            <div class="search-filter-group">
+                <label>Looking For</label>
+                <select id="searchLookingFor">
+                    <option value="">Anything</option>
+                    <option value="friends">Friends</option>
+                    <option value="dating">Dating</option>
+                    <option value="networking">Networking</option>
+                    <option value="relationships">Long-term</option>
+                </select>
+            </div>
+            <div class="search-filter-group">
+                <label>Interests</label>
+                <input type="text" id="searchInterests" placeholder="e.g., travel, music, sports...">
+            </div>
+            <div class="search-filter-group">
+                <label>Online Status</label>
+                <select id="searchOnline">
+                    <option value="">All</option>
+                    <option value="online">Online Now</option>
+                    <option value="recently">Recently Active</option>
+                </select>
+            </div>
+            <div class="search-filter-group">
+                <label>Device</label>
+                <select id="searchDevice">
+                    <option value="">All Devices</option>
+                    <option value="mobile">Mobile</option>
+                    <option value="tablet">Tablet</option>
+                    <option value="desktop">Desktop</option>
+                </select>
+            </div>
+            <div class="search-filter-actions">
+                <button class="btn-secondary" id="resetFilters">Reset</button>
+                <button class="btn-primary" id="applyFilters"><i class="fas fa-search"></i> Search</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="dashboard-main">
+        <!-- Left Sidebar -->
+        <aside class="sidebar-left">
+            <div class="profile-card">
+                <div class="profile-cover"></div>
+                <div class="profile-info">
+                    <div class="profile-avatar" id="sidebarAvatar"></div>
+                    <h3 id="sidebarName">User Name</h3>
+                    <p id="sidebarLocation"><i class="fas fa-map-marker-alt"></i> Location</p>
+                    <div class="profile-stats">
+                        <div><strong id="postCount">0</strong><span>Posts</span></div>
+                        <div><strong id="friendCount">0</strong><span>Friends</span></div>
+                        <div><strong id="likeCount">0</strong><span>Likes</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="feed">
+                    <i class="fas fa-home"></i> <span>News Feed</span>
+                </a>
+                <a href="#" class="menu-item" data-section="discover">
+                    <i class="fas fa-compass"></i> <span>Discover People</span>
+                </a>
+                <a href="#" class="menu-item" data-section="matches">
+                    <i class="fas fa-heart"></i> <span>Matches</span>
+                </a>
+                <a href="#" class="menu-item" data-section="messages">
+                    <i class="fas fa-comment-dots"></i> <span>Messages</span>
+                </a>
+                <a href="#" class="menu-item" data-section="friends">
+                    <i class="fas fa-user-group"></i> <span>Friends</span>
+                </a>
+                <a href="#" class="menu-item" data-section="events">
+                    <i class="fas fa-calendar"></i> <span>Events</span>
+                </a>
+                <a href="#" class="menu-item" data-section="saved">
+                    <i class="fas fa-bookmark"></i> <span>Saved</span>
+                </a>
+            </div>
+
+            <div class="sidebar-section shortcuts">
+                <h4>Quick Access</h4>
+                <a href="#" class="shortcut-item"><i class="fas fa-fire" style="color:#ff6b6b;"></i> Trending</a>
+                <a href="#" class="shortcut-item"><i class="fas fa-star" style="color:#ffd93d;"></i> Favorites</a>
+                <a href="#" class="shortcut-item"><i class="fas fa-bolt" style="color:#6c5ce7;"></i> Popular</a>
+            </div>
+        </aside>
+
+        <!-- Main Feed -->
+        <main class="feed-main" id="feedMain">
+            <!-- Create Post -->
+            <div class="create-post-card">
+                <div class="create-post-top">
+                    <div class="profile-avatar-sm" id="createPostAvatar"></div>
+                    <div class="create-post-input" id="createPostTrigger">
+                        What's on your mind?
+                    </div>
+                </div>
+                <div class="create-post-actions">
+                    <button class="post-action-btn"><i class="fas fa-video" style="color:#f4215e;"></i> Live Video</button>
+                    <button class="post-action-btn"><i class="fas fa-image" style="color:#45bd62;"></i> Photo/Video</button>
+                    <button class="post-action-btn"><i class="fas fa-smile" style="color:#f7b928;"></i> Feeling</button>
+                </div>
+            </div>
+
+            <!-- Create Post Modal -->
+            <div class="modal-overlay" id="createPostModal">
+                <div class="modal">
+                    <div class="modal-header">
+                        <h3>Create Post</h3>
+                        <button class="modal-close" id="closeCreatePost"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="post-user-info">
+                            <div class="profile-avatar-sm" id="modalPostAvatar"></div>
+                            <div>
+                                <strong id="modalPostName">User</strong>
+                                <select class="post-privacy">
+                                    <option><i class="fas fa-globe"></i> Public</option>
+                                    <option>Friends</option>
+                                    <option>Only Me</option>
+                                </select>
+                            </div>
+                        </div>
+                        <textarea id="postContent" placeholder="What's on your mind?" rows="4"></textarea>
+                        <div class="post-media-preview" id="postMediaPreview"></div>
+                        <div class="post-options">
+                            <button class="post-option-btn" id="addPhotoBtn"><i class="fas fa-image"></i> Photo</button>
+                            <button class="post-option-btn"><i class="fas fa-user-tag"></i> Tag</button>
+                            <button class="post-option-btn"><i class="fas fa-smile"></i> Emoji</button>
+                            <button class="post-option-btn"><i class="fas fa-map-marker-alt"></i> Location</button>
+                            <input type="file" id="postPhotoInput" accept="image/*" hidden multiple>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn-primary btn-full" id="publishPost">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stories -->
+            <div class="stories-container">
+                <div class="stories-scroll">
+                    <div class="story-card create-story">
+                        <div class="story-bg"></div>
+                        <div class="story-content">
+                            <div class="story-add"><i class="fas fa-plus"></i></div>
+                            <span>Create Story</span>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-bg" style="background: linear-gradient(135deg, #667eea, #764ba2);"></div>
+                        <div class="story-content">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2);">S</div>
+                            <span>Sarah M.</span>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-bg" style="background: linear-gradient(135deg, #f093fb, #f5576c);"></div>
+                        <div class="story-content">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c);">J</div>
+                            <span>James K.</span>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-bg" style="background: linear-gradient(135deg, #4facfe, #00f2fe);"></div>
+                        <div class="story-content">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">A</div>
+                            <span>Alex R.</span>
+                        </div>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-bg" style="background: linear-gradient(135deg, #43e97b, #38f9d7);"></div>
+                        <div class="story-content">
+                            <div class="story-avatar" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">P</div>
+                            <span>Priya S.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Posts Container -->
+            <div id="feedPosts"></div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <!-- Dating Matches -->
+            <div class="sidebar-card match-card">
+                <h4><i class="fas fa-heart"></i> Potential Matches</h4>
+                <div class="match-list" id="matchList">
+                    <!-- Dynamically populated -->
+                </div>
+                <a href="#" class="view-all-link">See More <i class="fas fa-arrow-right"></i></a>
+            </div>
+
+            <!-- Suggested Friends -->
+            <div class="sidebar-card">
+                <h4><i class="fas fa-user-plus"></i> People You May Know</h4>
+                <div class="suggest-list" id="suggestList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Active Now -->
+            <div class="sidebar-card">
+                <h4><i class="fas fa-circle" style="color: #43e97b; font-size: 10px;"></i> Active Now</h4>
+                <div class="active-list" id="activeList">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+
+            <!-- Trending Topics -->
+            <div class="sidebar-card">
+                <h4><i class="fas fa-fire"></i> Trending</h4>
+                <div class="trending-list">
+                    <a href="#" class="trending-item">
+                        <span class="trending-cat">Technology</span>
+                        <strong>#AIRevolution</strong>
+                        <span class="trending-posts">15.2K posts</span>
+                    </a>
+                    <a href="#" class="trending-item">
+                        <span class="trending-cat">Lifestyle</span>
+                        <strong>#SummerVibes</strong>
+                        <span class="trending-posts">8.7K posts</span>
+                    </a>
+                    <a href="#" class="trending-item">
+                        <span class="trending-cat">Travel</span>
+                        <strong>#Wanderlust</strong>
+                        <span class="trending-posts">5.1K posts</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-nav">
+        <a href="#" class="mobile-nav-item active" data-section="feed">
+            <i class="fas fa-home"></i>
+            <span>Feed</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-section="discover">
+            <i class="fas fa-compass"></i>
+            <span>Discover</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-section="create">
+            <i class="fas fa-plus-circle"></i>
+            <span>Create</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-section="matches">
+            <i class="fas fa-heart"></i>
+            <span>Matches</span>
+        </a>
+        <a href="#" class="mobile-nav-item" data-section="profile">
+            <i class="fas fa-user"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" id="chatHeader">
+            <i class="fas fa-comment-dots"></i>
+            <span>Chats</span>
+            <span class="chat-badge" id="chatBadge">0</span>
+            <i class="fas fa-chevron-up chat-toggle"></i>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="chatUserSearch" placeholder="Search people to message...">
+            </div>
+            <div class="chat-live-results" id="chatLiveResults"></div>
+            <div class="chat-window" id="chatWindow">
+                <div class="chat-window-header" id="chatWindowHeader">
+                    <span>Select a chat</span>
+                </div>
+                <div class="chat-messages" id="chatMessages"></div>
+                <form class="chat-compose" id="chatCompose">
+                    <input type="text" id="chatMessageInput" placeholder="Type a message..." autocomplete="off" disabled>
+                    <button type="submit" id="chatSendBtn" disabled><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+            <div class="chat-list" id="chatList">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/cookies.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+</body>
+</html>

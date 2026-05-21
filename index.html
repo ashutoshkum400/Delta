@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="description" content="DeltaConnect - Find meaningful connections. A modern social & dating platform for genuine relationships.">
+    <link rel="manifest" href="manifest.json">
+    <title>DeltaConnect - Social & Dating Platform</title>
+    <!-- 👇 Node.js API server (Socket.IO real-time) — Render/Railway/Koyeb par deploy karein -->
+    <script>window.DELTA_API_URL = 'https://YOUR-RENDER-APP.onrender.com';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="landing-page">
+    <!-- Animated Background Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav class="landing-nav">
+        <div class="nav-container">
+            <div class="logo animate-slide-down">
+                <i class="fas fa-heart-circle-check"></i>
+                <span>DeltaConnect</span>
+            </div>
+            <div class="nav-links animate-slide-down">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#testimonials">Stories</a>
+                <a href="login.html" class="btn-nav-login">Login</a>
+                <a href="signup.html" class="btn-nav-signup">Sign Up Free</a>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#testimonials">Stories</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up Free</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content animate-fade-in-left">
+                <h1 class="hero-title">
+                    Connect.<br>
+                    <span class="gradient-text">Discover.</span><br>
+                    Love.
+                </h1>
+                <p class="hero-subtitle">The next-generation social platform where meaningful connections happen. Find your people, your community, and maybe even your soulmate.</p>
+                <div class="hero-buttons">
+                    <a href="signup.html" class="btn-primary btn-glow">
+                        <i class="fas fa-rocket"></i> Get Started Free
+                    </a>
+                    <a href="login.html" class="btn-secondary">
+                        <i class="fas fa-play-circle"></i> Watch Demo
+                    </a>
+                </div>
+                <div class="hero-stats animate-fade-up">
+                    <div class="stat">
+                        <span class="stat-number" data-count="2500000">0</span>
+                        <span class="stat-label">Active Users</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="150000">0</span>
+                        <span class="stat-label">Matches Made</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number" data-count="98">0</span>
+                        <span class="stat-label">% Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual animate-fade-in-right">
+                <div class="phone-mockup">
+                    <div class="phone-screen">
+                        <div class="mock-profile">
+                            <div class="mock-avatar"></div>
+                            <div class="mock-name">Sarah, 26</div>
+                            <div class="mock-location"><i class="fas fa-map-marker-alt"></i> New York</div>
+                            <div class="mock-interests">
+                                <span class="mock-tag">Travel</span>
+                                <span class="mock-tag">Music</span>
+                                <span class="mock-tag">Art</span>
+                            </div>
+                            <div class="mock-actions">
+                                <button class="mock-btn mock-pass"><i class="fas fa-times"></i></button>
+                                <button class="mock-btn mock-like"><i class="fas fa-heart"></i></button>
+                            </div>
+                        </div>
+                        <div class="mock-notification">
+                            <i class="fas fa-heart"></i> It's a Match!
+                        </div>
+                    </div>
+                </div>
+                <div class="floating-card card-1 animate-float">
+                    <i class="fas fa-heart"></i> 2.5M+ Connections
+                </div>
+                <div class="floating-card card-2 animate-float-delayed">
+                    <i class="fas fa-shield-halved"></i> 100% Secure
+                </div>
+                <div class="floating-card card-3 animate-float-delayed-2">
+                    <i class="fas fa-globe"></i> Worldwide
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Features</span>
+                <h2>Everything You Need to <span class="gradient-text">Connect</span></h2>
+                <p>From social networking to finding your perfect match, we've got you covered.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Social Feed</h3>
+                    <p>Share moments, connect with friends, and build your community with our dynamic social feed.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart-pulse"></i>
+                    </div>
+                    <h3>Smart Matching</h3>
+                    <p>Our AI-powered algorithm finds your perfect match based on interests, values, and compatibility.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3>Video Chat</h3>
+                    <p>Connect face-to-face with crystal-clear video calls before meeting in person.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3>Safe & Secure</h3>
+                    <p>Advanced verification, blocking, and reporting tools to keep you safe.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-magnifying-glass"></i>
+                    </div>
+                    <h3>Advanced Search</h3>
+                    <p>Find anyone with powerful filters - location, interests, age, and more across all devices.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-screen"></i>
+                    </div>
+                    <h3>Cross-Device</h3>
+                    <p>Seamless experience across mobile, tablet, and desktop with smart sync.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-visual animate-on-scroll">
+                    <div class="about-image-grid">
+                        <div class="about-img img-1"></div>
+                        <div class="about-img img-2"></div>
+                        <div class="about-img img-3"></div>
+                        <div class="about-img img-4"></div>
+                    </div>
+                </div>
+                <div class="about-content animate-on-scroll">
+                    <span class="section-badge">About Us</span>
+                    <h2>Where <span class="gradient-text">Real Connections</span> Begin</h2>
+                    <p>We believe in the power of genuine connections. DeltaConnect isn't just another social platform — it's a space where people come together to share, discover, and form relationships that matter.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Verified profiles for authentic connections</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Privacy-first approach with end-to-end encryption</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Smart cookies & cache for seamless cross-device experience</span>
+                        </div>
+                        <div class="about-feature">
+                            <i class="fas fa-check-circle"></i>
+                            <span>AI-powered content moderation & safety</span>
+                        </div>
+                    </div>
+                    <a href="signup.html" class="btn-primary">
+                        Join Now <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-container">
+            <div class="section-header animate-on-scroll">
+                <span class="section-badge">Success Stories</span>
+                <h2>Real People, Real <span class="gradient-text">Connections</span></h2>
+                <p>Thousands have found meaningful relationships through DeltaConnect.</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-avatar"></div>
+                    <p class="testimonial-text">"I found my soulmate on DeltaConnect! The matching algorithm is incredibly accurate. We've been together for 2 years now."</p>
+                    <div class="testimonial-author">
+                        <strong>Emma & James</strong>
+                        <span>New York, NY</span>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-avatar"></div>
+                    <p class="testimonial-text">"The best social platform I've ever used. The community is amazing, and I've made friends from all over the world."</p>
+                    <div class="testimonial-author">
+                        <strong>Alex Rivera</strong>
+                        <span>San Francisco, CA</span>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-avatar"></div>
+                    <p class="testimonial-text">"What sets DeltaConnect apart is the safety features. As a woman, I feel secure using this platform. Highly recommend!"</p>
+                    <div class="testimonial-author">
+                        <strong>Priya Sharma</strong>
+                        <span>London, UK</span>
+                    </div>
+                    <div class="testimonial-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="section-container">
+            <div class="cta-content animate-on-scroll">
+                <h2>Ready to Find Your <span class="gradient-text">Connection</span>?</h2>
+                <p>Join millions of people finding meaningful relationships every day.</p>
+                <a href="signup.html" class="btn-primary btn-glow btn-large">
+                    <i class="fas fa-heart"></i> Start Your Journey
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="landing-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <i class="fas fa-heart-circle-check"></i>
+                        <span>DeltaConnect</span>
+                    </div>
+                    <p>The next-generation social platform for meaningful connections.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Safety</a>
+                    <a href="#">Download</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Blog</a>
+                    <a href="#">Press</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Community</a>
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 DeltaConnect. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cookies.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

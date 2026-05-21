@@ -1,0 +1,124 @@
+# ============================================
+# DeltaConnect - InfinityFree Optimized .htaccess
+# ============================================
+
+# ---- Enable Rewrite Engine ----
+RewriteEngine On
+
+# ---- Force HTTPS (InfinityFree provides free SSL) ----
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ---- Proper MIME Types for CSS/JS ----
+<IfModule mod_mime.c>
+    AddType text/css .css
+    AddType application/javascript .js
+    AddType application/json .json
+    AddType text/html .html
+    AddType image/png .png
+    AddType image/jpeg .jpg .jpeg
+    AddType image/webp .webp
+    AddType image/svg+xml .svg
+    AddType image/x-icon .ico
+    AddType application/manifest+json .webmanifest .json
+    AddType font/woff2 .woff2
+    AddType font/woff .woff
+    AddType font/ttf .ttf
+</IfModule>
+
+# ---- Gzip Compression (critical for InfinityFree) ----
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---- Browser Caching ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    
+    # CSS - cache 1 week
+    ExpiresByType text/css "access plus 1 week"
+    
+    # JS - cache 1 week
+    ExpiresByType application/javascript "access plus 1 week"
+    
+    # Images - cache 1 month
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType image/svg+xml "access plus 1 month"
+    ExpiresByType image/x-icon "access plus 1 month"
+    
+    # Fonts - cache 1 month
+    ExpiresByType font/woff2 "access plus 1 month"
+    ExpiresByType font/woff "access plus 1 month"
+    ExpiresByType font/ttf "access plus 1 month"
+    
+    # HTML - no cache (dynamic content)
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# ---- Cache-Control Headers ----
+<IfModule mod_headers.c>
+    # CSS files - cache 1 week
+    <FilesMatch "\.(css)$">
+        Header set Cache-Control "public, max-age=604800"
+        Header set Content-Type "text/css"
+    </FilesMatch>
+    
+    # JS files - cache 1 week
+    <FilesMatch "\.(js)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+    
+    # Images - cache 1 month
+    <FilesMatch "\.(png|jpg|jpeg|webp|svg|ico)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    
+    # Font files - cache 1 month + CORS
+    <FilesMatch "\.(woff2|woff|ttf)$">
+        Header set Cache-Control "public, max-age=2592000"
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+    
+    # Manifest file
+    <FilesMatch "\.(webmanifest|json)$">
+        Header set Cache-Control "public, max-age=604800"
+        Header set Content-Type "application/manifest+json"
+    </FilesMatch>
+</IfModule>
+
+# ---- Prevent InfinityFree ad injection into CSS/JS ----
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|json|woff2|woff|ttf|png|jpg|jpeg|webp|svg|ico)$">
+        Header unset X-Content-Security-Policy
+    </FilesMatch>
+</IfModule>
+
+# ---- Directory Index ----
+DirectoryIndex index.html index.php
+
+# ---- Disable Directory Listing ----
+Options -Indexes
+
+# ---- Security Headers ----
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- Block access to sensitive files ----
+<FilesMatch "\.(env|env\.example|db_config\.php|sql|log)$">
+    Require all denied
+</FilesMatch>
+
+# ---- ETag disable (better with Cache-Control) ----
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>
+FileETag None

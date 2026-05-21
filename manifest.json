@@ -1,0 +1,39 @@
+{
+    "name": "DeltaConnect - Social & Dating Platform",
+    "short_name": "DeltaConnect",
+    "description": "Connect with people, find matches, and grow your network. A modern social and dating platform.",
+    "start_url": "/index.html",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#f8f8fc",
+    "theme_color": "#667eea",
+    "lang": "en-US",
+    "categories": ["social", "dating", "lifestyle"],
+    "icons": [
+        {
+            "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'><stop offset='0%25' stop-color='%23667eea'/><stop offset='100%25' stop-color='%23764ba2'/></linearGradient></defs><rect width='100' height='100' rx='20' fill='url(%23g)'/><text x='50' y='68' text-anchor='middle' font-size='50' fill='white'>❤</text></svg>",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "screenshots": [],
+    "prefer_related_applications": false,
+    "shortcuts": [
+        {
+            "name": "Dashboard",
+            "url": "/dashboard.html",
+            "description": "Go to your dashboard"
+        },
+        {
+            "name": "Profile",
+            "url": "/profile.html",
+            "description": "View your profile"
+        },
+        {
+            "name": "Messages",
+            "url": "/dashboard.html#messages",
+            "description": "Open messages"
+        }
+    ]
+}
